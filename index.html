@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Educativo en Salud</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #667eea;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            border: none;
+            font-size: 1em;
+            font-weight: 600;
+            color: #555;
+            min-width: 150px;
+            position: relative;
+        }
+
+        .tab:hover {
+            background: #f0f0f0;
+            color: #667eea;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #764ba2;
+        }
+
+        .content {
+            padding: 40px;
+            min-height: 500px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        .icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            fill: currentColor;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            line-height: 1.6;
+            transition: transform 0.2s ease;
+        }
+
+        .checklist li:hover {
+            transform: translateX(5px);
+        }
+
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+            background: white;
+        }
+
+        tr:hover td {
+            background: #f8f9fa;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-left: 5px solid #667eea;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 152, 0, 0.1));
+            border-left: 5px solid #ffc107;
+        }
+
+        .rubric-table {
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .rubric-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        .rubric-table td {
+            padding: 15px;
+            vertical-align: top;
+            background: white;
+            transition: background 0.3s ease;
+        }
+
+        .rubric-table tr:hover td {
+            background: #f0f4ff;
+        }
+
+        .rubric-table .criteria {
+            font-weight: 600;
+            color: #667eea;
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                width: 100%;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Proyecto Educativo en Salud</h1>
+            <p>Guía Interactiva para el Desarrollo de Intervenciones Educativas</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('intro')">📋 Introducción</button>
+            <button class="tab" onclick="showTab('avance1')">1️⃣ Avance 1</button>
+            <button class="tab" onclick="showTab('avance2')">2️⃣ Avance 2</button>
+            <button class="tab" onclick="showTab('avance3')">3️⃣ Avance 3</button>
+            <button class="tab" onclick="showTab('fichas')">📝 Fichas</button>
+            <button class="tab" onclick="showTab('rubricas')">✅ Rúbricas</button>
+        </div>
+
+        <div class="content">
+            <!-- Introducción -->
+            <div id="intro" class="tab-content active">
+                <div class="section">
+                    <h2>
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7V12C2 16.5 4.23 20.68 7.62 23.15L12 24L16.38 23.15C19.77 20.68 22 16.5 22 12V7L12 2Z"/></svg>
+                        Bienvenido al Proyecto Educativo en Salud
+                    </h2>
+                    <p>Este proyecto se organiza en tres avances progresivos que te guiarán en el desarrollo de una intervención educativa efectiva en el ámbito de la salud infanto-juvenil.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>Avance 1: Introducción y Metodología</h3>
+                        <p>Establecer las bases del proyecto con análisis del contexto y definición de objetivos.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Avance 2: Análisis de Teoría de Cambio</h3>
+                        <p>Seleccionar y aplicar modelos de cambio de conducta apropiados.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Avance 3: Planificación de Intervenciones</h3>
+                        <p>Diseñar detalladamente las actividades educativas.</p>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>📚 Manual de Referencia:</strong> INSALUD - Recomendaciones metodológicas básicas para elaborar un proyecto de salud (Madrid, 2006)
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Objetivos del Proyecto</h3>
+                    <ul class="checklist">
+                        <li>Desarrollar competencias en diseño de intervenciones educativas en salud</li>
+                        <li>Aplicar teorías de cambio de conducta en contextos reales</li>
+                        <li>Crear materiales educativos adaptados a la población objetivo</li>
+                        <li>Implementar sistemas de evaluación de proceso y resultados</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Avance 1 -->
+            <div id="avance1" class="tab-content">
+                <div class="section">
+                    <h2>📊 Avance 1: Introducción, Fundamentación y Objetivos</h2>
+                    
+                    <div class="card">
+                        <h3>1.1 Introducción a la Salud Infanto-Juvenil</h3>
+                        <p><strong>Objetivo:</strong> Contextualizar el proyecto con evidencia científica</p>
+                        
+                        <h4>📋 Tareas a desarrollar:</h4>
+                        <ul class="checklist">
+                            <li><strong>Recopilar Información Sociodemográfica:</strong> Composición demográfica, estadísticas de educación y acceso a servicios</li>
+                            <li><strong>Analizar Perfil Epidemiológico:</strong> Indicadores de salud, mortalidad, morbilidad y enfermedades prevalentes</li>
+                            <li><strong>Identificar Problemáticas Biopsicosociales:</strong> Salud física, mental y factores sociales</li>
+                            <li><strong>Investigar Estrategias de Salud Pública:</strong> Políticas y programas actuales en Chile</li>
+                            <li><strong>Incluir Evidencia Científica:</strong> Referencias actualizadas y relevantes</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>1.2 Fundamentación de la Necesidad Educativa</h3>
+                        <p><strong>Objetivo:</strong> Caracterizar la comunidad y detectar necesidades</p>
+                        
+                        <h4>🔍 Elementos clave:</h4>
+                        <table>
+                            <tr>
+                                <th>Componente</th>
+                                <th>Descripción</th>
+                            </tr>
+                            <tr>
+                                <td>Identificación Geográfica</td>
+                                <td>Localización en la Región del Maule y características relevantes</td>
+                            </tr>
+                            <tr>
+                                <td>Caracterización de Subpoblación</td>
+                                <td>Definición del grupo objetivo con datos presenciales y web</td>
+                            </tr>
+                            <tr>
+                                <td>Análisis del Entorno</td>
+                                <td>Factores protectores y de riesgo, determinantes sociales</td>
+                            </tr>
+                            <tr>
+                                <td>Detección de Necesidades</td>
+                                <td>Necesidades sentidas con evidencia científica</td>
+                            </tr>
+                            <tr>
+                                <td>Definición del Problema</td>
+                                <td>Brecha entre situación actual y deseada</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>1.3 Propósitos y Objetivos</h3>
+                        
+                        <div class="alert alert-warning">
+                            <strong>⚠️ Importante:</strong> Los objetivos deben ser SMART (Específicos, Medibles, Alcanzables, Relevantes, Temporales)
+                        </div>
+                        
+                        <h4>🎯 Estructura de objetivos:</h4>
+                        <ul class="checklist">
+                            <li><strong>Propósito:</strong> Expresión clara y breve de lo que se desea lograr</li>
+                            <li><strong>Objetivo General:</strong> Declaración de intenciones alineada con el propósito</li>
+                            <li><strong>Objetivos Específicos (3):</strong> Precisos, claros, medibles y alcanzables</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avance 2 -->
+            <div id="avance2" class="tab-content">
+                <div class="section">
+                    <h2>🔄 Avance 2: Análisis del Modelo de Cambio de Conducta</h2>
+                    
+                    <div class="card">
+                        <h3>📚 Pasos para el Análisis del MCC</h3>
+                        
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 25%;">Paso 1: Revisión</div>
+                        </div>
+                        <p><strong>Revisión de Materiales:</strong> Estudiar clase y lecturas sobre Modelos de Cambio de Conducta</p>
+                        
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 50%;">Paso 2: Identificación</div>
+                        </div>
+                        <p><strong>Identificación de Conductas:</strong> Determinar conducta a modificar, reforzar o eliminar</p>
+                        
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 75%;">Paso 3: Definición</div>
+                        </div>
+                        <p><strong>Definición de la TCC:</strong> Seleccionar y argumentar la Teoría de Cambio de Conducta</p>
+                        
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;">Paso 4: Aplicación</div>
+                        </div>
+                        <p><strong>Selección de Elementos:</strong> Elegir 2 conceptos/componentes y explicar su implementación</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>🎯 Elementos a Explicar por Cada Concepto</h3>
+                        <ul class="checklist">
+                            <li>Cómo actúan en el contexto de la intervención</li>
+                            <li>Qué estrategias se utilizarán para implementarlos</li>
+                            <li>Cómo estarán presentes en las actividades educativas</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Consejo:</strong> Consulta la sección 2.3 del manual sobre "Otros modelos teóricos utilizados para el diseño de proyectos educativos"
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avance 3 -->
+            <div id="avance3" class="tab-content">
+                <div class="section">
+                    <h2>📝 Avance 3: Planificación de la Intervención Educativa</h2>
+                    
+                    <div class="card">
+                        <h3>🏫 Información General del Establecimiento</h3>
+                        <table>
+                            <tr>
+                                <th>Campo</th>
+                                <th>Información Requerida</th>
+                            </tr>
+                            <tr>
+                                <td>Nombre del Establecimiento</td>
+                                <td>Escuela Edén (ejemplo)</td>
+                            </tr>
+                            <tr>
+                                <td>Dirección</td>
+                                <td>Dirección completa</td>
+                            </tr>
+                            <tr>
+                                <td>Nivel Educativo</td>
+                                <td>Cuarto básico</td>
+                            </tr>
+                            <tr>
+                                <td>Participantes</td>
+                                <td>40 educandos (8-10 años)</td>
+                            </tr>
+                            <tr>
+                                <td>Duración</td>
+                                <td>45 minutos</td>
+                            </tr>
+                            <tr>
+                                <td>Fecha y Horario</td>
+                                <td>21 de noviembre, 14:00-15:00 hrs</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>🎭 Metodología: Técnicas de Animación Sociocultural</h3>
+                        <p>Opciones de técnicas educativas:</p>
+                        <ul class="checklist">
+                            <li>Marionetas</li>
+                            <li>Títeres</li>
+                            <li>Improvisación teatral</li>
+                            <li>Intervención musical</li>
+                        </ul>
+                        
+                        <div class="alert alert-warning">
+                            <strong>📌 Recuerda describir:</strong> ¿En qué consiste? ¿Para qué sirve? ¿Cómo se utilizará? Pasos a desarrollar
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>⏰ Cronograma de Actividades</h3>
+                        <table>
+                            <tr>
+                                <th>Tiempo</th>
+                                <th>Actividad</th>
+                                <th>Descripción</th>
+                                <th>Responsable</th>
+                            </tr>
+                            <tr>
+                                <td>5 min</td>
+                                <td>Introducción</td>
+                                <td>Presentación del tema y objetivos</td>
+                                <td>Facilitador 1</td>
+                            </tr>
+                            <tr>
+                                <td>5 min</td>
+                                <td>Apertura</td>
+                                <td>Exposición y test de entrada</td>
+                                <td>Facilitador 2</td>
+                            </tr>
+                            <tr>
+                                <td>10 min</td>
+                                <td>Dinámica</td>
+                                <td>Actividad sociocultural interactiva</td>
+                                <td>Todos</td>
+                            </tr>
+                            <tr>
+                                <td>10 min</td>
+                                <td>Taller práctico</td>
+                                <td>Ejercicios sobre hábitos saludables</td>
+                                <td>Facilitadores</td>
+                            </tr>
+                            <tr>
+                                <td>5 min</td>
+                                <td>Cierre</td>
+                                <td>Reflexión y evaluación de proceso</td>
+                                <td>Facilitador 1</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>📊 Métodos de Evaluación</h3>
+                        
+                        <h4>🔄 Evaluación de Proceso</h4>
+                        <p>Se realiza durante la ejecución para analizar la eficiencia operacional. Evalúa:</p>
+                        <ul class="checklist">
+                            <li>Tiempos de ejecución</li>
+                            <li>Metodología aplicada</li>
+                            <li>Lugar y ambiente</li>
+                            <li>Competencias de los educadores</li>
+                        </ul>
+                        
+                        <h4>📈 Evaluación de Resultados</h4>
+                        <p>Responde al cumplimiento de objetivos. Se aplica:</p>
+                        <ul class="checklist">
+                            <li>Al inicio (evaluación de entrada)</li>
+                            <li>Al final (evaluación de salida)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fichas -->
+            <div id="fichas" class="tab-content">
+                <div class="section">
+                    <h2>📄 Fichas de Planificación Educativa</h2>
+                    
+                    <div class="card">
+                        <h3>📋 Ficha de Planificación N°1</h3>
+                        <p>Estructura completa para la primera intervención educativa</p>
+                        
+                        <button class="btn" onclick="alert('La ficha incluye todos los campos necesarios para planificar tu intervención. Asegúrate de completar cada sección con detalle.')">
+                            Ver Estructura Completa
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>📋 Ficha de Planificación N°2</h3>
+                        <p>Estructura para la segunda intervención educativa</p>
+                        
+                        <button class="btn" onclick="alert('Similar a la Ficha 1, pero adaptada para tu segunda intervención. Mantén coherencia con los objetivos del proyecto.')">
+                            Ver Estructura Completa
+                        </button>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Tip:</strong> Cada ficha debe incluir material educativo como anexos (diálogos, personajes, escenografía, vestuario)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rúbricas -->
+            <div id="rubricas" class="tab-content">
+                <div class="section">
+                    <h2>✅ Rúbricas de Evaluación</h2>
+                    
+                    <div class="card">
+                        <h3>📊 Rúbrica Avance 1 - Sección 1.1</h3>
+                        <table class="rubric-table">
+                            <tr>
+                                <th>Criterios</th>
+                                <th>Excelente (4)</th>
+                                <th>Bueno (3)</th>
+                                <th>Satisfactorio (2)</th>
+                                <th>Insatisfactorio (1)</th>
+                            </tr>
+                            <tr>
+                                <td class="criteria">Claridad y Estructura</td>
+                                <td>Muy bien organizado con secciones claras</td>
+                                <td>Organizado, algunas secciones confusas</td>
+                                <td>Estructura básica, falta claridad</td>
+                                <td>Desorganizado y difícil de seguir</td>
+                            </tr>
+                            <tr>
+                                <td class="criteria">Contenido Sociodemográfico</td>
+                                <td>Información detallada y actualizada</td>
+                                <td>Información relevante, algunos detalles faltantes</td>
+                                <td>Información básica, sin profundidad</td>
+                                <td>Sin información o irrelevante</td>
+                            </tr>
+                            <tr>
+                                <td class="criteria">Contenido Epidemiológico</td>
+                                <td>Análisis exhaustivo con datos concretos</td>
+                                <td>Análisis adecuado, algunos datos faltantes</td>
+                                <td>Información básica sin análisis profundo</td>
+                                <td>No menciona o es incorrecto</td>
+                            </tr>
+                            <tr>
+                                <td class="criteria">Evidencia Científica</td>
+                                <td>Múltiples referencias relevantes y actuales</td>
+                                <td>Algunas referencias, falta variedad</td>
+                                <td>Referencias limitadas</td>
+                                <td>Sin referencias o inapropiadas</td>
+                            </tr>
+                            <tr>
+                                <td class="criteria">Presentación</td>
+                                <td>Clara, fluida, dominio del tema</td>
+                                <td>Clara con algunos puntos sin fluidez</td>
+                                <td>Comprensible pero con confusiones</td>
+                                <td>Confusa y desorganizada</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>📊 Rúbrica Avance 1 - Sección 1.2</h3>
+                        <table class="rubric-table">
+                            <tr>
+                                <th>Criterios</th>
+                                <th>Excelente (4)</th>
+                                <th>Bueno (3)</th>
+                                <th>Satisfactorio (2)</th>
+                                <th>Insatisfactorio (1)</th>
+                            </tr>
+                            <tr>
+                                <td class="criteria">Identificación Geográfica</td>
+                                <td>Localización precisa con descripción detallada</td>
+                                <td>Localización adecuada, algunos detalles faltantes</td>
+                                <td>Identificación superficial</td>
+                                <td>No identifica o irrelevante</td>
+                            </tr>
+                            <tr>
+                                <td class="criteria">Caracterización de Subpoblación</td>
+                                <td>Definición clara con información actual</td>
+                                <td>Definición con algunos datos faltantes</td>
+                                <td>Definición básica sin profundidad</td>
+                                <td>No define o irrelevante</td>
+                            </tr>
+                            <tr>
+                                <td class="criteria">Descripción del Entorno</td>
+                                <td>Detalle exhaustivo de elementos y factores</td>
+                                <td>Descripción adecuada con análisis limitado</td>
+                                <td>Menciona elementos sin análisis</td>
+                                <td>No describe elementos relevantes</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>📊 Sistema de Puntuación</h3>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%; background: linear-gradient(90deg, #d32f2f 25%, #ff9800 50%, #2196f3 75%, #4caf50 100%);">
+                                1 - Insatisfactorio | 2 - Satisfactorio | 3 - Bueno | 4 - Excelente
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <strong>📝 Nota:</strong> Cada avance tiene su rúbrica específica. Revisa los criterios antes de presentar tu trabajo.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add animation on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section, .card');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.section, .card');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
